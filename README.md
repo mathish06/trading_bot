@@ -3,44 +3,44 @@
 ![Python](https://img.shields.io/badge/Python-3.x-blue?logo=python&logoColor=white)
 ![Type](https://img.shields.io/badge/Projet-Extra--Scolaire-purple)
 
-## 📄 Contexte
+## 📄 Context
 
-Ce projet est un algorithme de trading quantitatif développé en **Python**.
+This project is a quantitative trading algorithm developed in **Python**.
 
-Il a été conçu lors du **Hackathon PoC x Ramify**
-Ils démontre ma capacité à traduire une logique financière en code performant et à gérer des contraintes d'allocation de portefeuille.
+It was designed during the **PoC x Ramify Hackathon**.
+It demonstrates my ability to translate financial logic into efficient code and manage portfolio allocation constraints.
 
-## 🧠 Logique Algorithmique
+## 🧠 Algorithmic Logic
 
-Le cœur du bot repose sur une analyse technique comparative et une gestion stricte du cash. Le code implémente une stratégie personnalisée de type **"Channel Breakout"** (Cassure de Canal).
+The core of the bot relies on comparative technical analysis and strict cash management. The code implements a custom **"Channel Breakout"** strategy.
 
-### 1. Analyse du Signal (Normalisation)
-Pour chaque actif, l'algorithme calcule sa position relative au sein de ses récents extrêmes (High/Low) sur des fenêtres glissantes spécifiques :
-* Le prix est normalisé entre 0 et 1 selon la formule :
-    $$Position = \frac{Prix - Lowest}{Highest - Lowest}$$
-* **Actif A :** Analyse sur une fenêtre longue (30 périodes) et courte (10 périodes).
-* **Actif B :** Analyse plus agressive sur des fenêtres courtes (13 et 4 périodes).
+### 1. Signal Analysis (Normalization)
+For each asset, the algorithm calculates its relative position within its recent extremes (High/Low) over specific rolling windows:
+* The price is normalized between 0 and 1 using the formula:
+    $$Position = \frac{Price - Lowest}{Highest - Lowest}$$
+* **Asset A:** Analysis over a long window (30 periods) and a short window (10 periods).
+* **Asset B:** More aggressive analysis over short windows (13 and 4 periods).
 
-### 2. Pondération et Allocation (Weighting)
-L'algorithme transforme ces signaux bruts en décision d'allocation avec une priorisation des actifs :
-* **Sensibilité :** Le signal de l'Actif B est amplifié (puissance 0.7) tandis que celui de l'Actif A est lissé (carré) pour filtrer le bruit.
-* **Priorité d'allocation :** L'Actif B est servi en priorité dans le portefeuille.
-* **Gestion du Cash :** L'Actif A comble l'allocation restante ("Remaining Cash"). Si aucun signal n'est fort, le bot reste liquide (Cash) pour minimiser le risque.
+### 2. Weighting and Allocation
+The algorithm transforms these raw signals into an allocation decision with asset prioritization:
+* **Sensitivity:** Asset B's signal is amplified (power 0.7), while Asset A's is smoothed (squared) to filter noise.
+* **Allocation priority:** Asset B is allocated first in the portfolio.
+* **Cash management:** Asset A fills the remaining allocation ("Remaining Cash"). If no signal is strong enough, the bot stays in cash to minimize risk.
 
-## 🛠️ Structure du Code
+## 🛠️ Code Structure
 
-Le fichier principal contient la logique décisionnelle :
-* `make_decision` : Fonction centrale appelée à chaque "epoch" (période).
-* `get_channel_pos` : Fonction utilitaire calculant la force du signal technique.
-* Gestion d'historique : Utilisation de listes dynamiques pour stocker les prix passés et calculer les métriques en temps réel.
+The main file contains the decision-making logic:
+* `make_decision`: Core function called at each "epoch" (time period).
+* `get_channel_pos`: Utility function that computes the strength of the technical signal.
+* Historical data management: Use of dynamic lists to store past prices and compute metrics in real time.
 
-## 👤 Auteur & Contact
+## 👤 Author & Contact
 
 **Mathis Haba**
-*Étudiant en 2ème année à Epitech.*
+*Second-year student at Epitech.*
 
-Passionné par l'algorithmie et la finance, j'ai réalisé ce projet pour perfectionner ma gestion des structures de données et des logiques conditionnelles complexes.
+Passionate about algorithms and finance, I built this project to improve my data structure management and complex conditional logic.
 
-Je suis actuellement à la recherche d'un **stage de 2ème année (4 à 6 mois)**. N'hésitez pas à parcourir le code pour évaluer la structure et la logique de mon travail.
+I am currently looking for a **second-year internship (4 to 6 months)**. Feel free to browse the code to evaluate the structure and logic of my work.
 
-* **Email :** [mathis1.haba@epitech.eu](mailto:mathis1.haba@epitech.eu)
+* **Email:** [mathis1.haba@epitech.eu](mailto:mathis1.haba@epitech.eu)
