@@ -41,6 +41,4 @@ The main file contains the decision-making logic:
 
 Passionate about algorithms and finance, I built this project to improve my data structure management and complex conditional logic.
 
-I am currently looking for a **second-year internship (4 to 6 months)**. Feel free to browse the code to evaluate the structure and logic of my work.
-
 * **Email:** [mathis1.haba@epitech.eu](mailto:mathis1.haba@epitech.eu)
